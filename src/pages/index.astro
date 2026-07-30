@@ -114,7 +114,18 @@ const dailyChallenges = [
     $('#explanation').textContent = item.explanation;
     $('#next-question').disabled = false;
   };
-  $('#next-question').addEventListener('click', () => { if (current < questions.length - 1) { current++; renderQuestion(); } else { $('#question-title').textContent = `Você acertou ${score} de ${questions.length}!`; $('#options').innerHTML = `<div class="result-box"><span>${score >= 5 ? '✦' : '→'}</span><div><strong>${score >= 5 ? 'Excelente raciocínio.' : 'Continue praticando.'}</strong><p>${score >= 5 ? 'Você já está construindo uma ótima base.' : 'Revise os conteúdos e tente novamente.'}</p></div></div>`; $('#explanation').textContent = ''; $('#next-question').textContent = 'Refazer questionário ↻'; $('#next-question').onclick = () => { current = 0; score = 0; renderQuestion(); }; }); });
+  $('#next-question').addEventListener('click', () => {
+    if (current < questions.length - 1) {
+      current++;
+      renderQuestion();
+      return;
+    }
+    $('#question-title').textContent = `Você acertou ${score} de ${questions.length}!`;
+    $('#options').innerHTML = `<div class="result-box"><span>${score >= 5 ? '✦' : '→'}</span><div><strong>${score >= 5 ? 'Excelente raciocínio.' : 'Continue praticando.'}</strong><p>${score >= 5 ? 'Você já está construindo uma ótima base.' : 'Revise os conteúdos e tente novamente.'}</p></div></div>`;
+    $('#explanation').textContent = '';
+    $('#next-question').textContent = 'Refazer questionário ↻';
+    $('#next-question').onclick = () => { current = 0; score = 0; renderQuestion(); };
+  });
   renderQuestion();
 </script>
 
