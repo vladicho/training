@@ -1,25 +1,24 @@
 ---
+const topics = [
+  { icon: '01', title: 'Algoritmos', text: 'Aprenda a transformar problemas em passos claros e ordenados.' },
+  { icon: '02', title: 'Pseudocódigo', text: 'Pratique soluções usando uma linguagem simples e próxima da nossa fala.' },
+  { icon: '03', title: 'Lógica', text: 'Domine condições, repetições, variáveis e decomposição de problemas.' }
+];
+
 const questions = [
-  {
-    title: 'O que é um algoritmo?',
-    options: ['Uma sequência finita de passos para resolver um problema', 'Um tipo de computador', 'Uma linguagem de programação'],
-    answer: 0
-  },
-  {
-    title: 'Qual estrutura repete um bloco enquanto uma condição for verdadeira?',
-    options: ['Seleção', 'Repetição', 'Declaração'],
-    answer: 1
-  },
-  {
-    title: 'No pseudocódigo, qual palavra costuma representar uma decisão?',
-    options: ['SE', 'LEIA', 'FIM'],
-    answer: 0
-  },
-  {
-    title: 'Qual é a primeira etapa para resolver um problema?',
-    options: ['Escrever código imediatamente', 'Compreender e definir o problema', 'Escolher uma cor para a interface'],
-    answer: 1
-  }
+  { topic: 'Algoritmos', question: 'Qual definição melhor descreve um algoritmo?', options: ['Uma sequência finita e ordenada de passos para resolver um problema.', 'Um programa que só funciona conectado à internet.', 'Uma lista de nomes de linguagens de programação.'], answer: 0, explanation: 'Um algoritmo descreve os passos necessários para chegar a um resultado.' },
+  { topic: 'Pseudocódigo', question: 'Qual comando representa a entrada de um valor?', options: ['ESCREVA', 'LEIA', 'FIMSE'], answer: 1, explanation: 'LEIA recebe uma informação; ESCREVA exibe uma informação.' },
+  { topic: 'Lógica', question: 'O que acontece em uma estrutura SE...SENÃO?', options: ['O mesmo bloco é repetido para sempre.', 'Uma decisão é tomada entre dois caminhos.', 'Uma variável é apagada da memória.'], answer: 1, explanation: 'A condição escolhe qual caminho será executado.' },
+  { topic: 'Algoritmos', question: 'Qual é uma boa primeira atitude ao receber um problema?', options: ['Compreender entradas, saídas e regras do problema.', 'Escolher a fonte do site.', 'Copiar o código de outro programa.'], answer: 0, explanation: 'Entender o problema evita soluções incompletas ou desnecessárias.' },
+  { topic: 'Lógica', question: 'Uma variável serve para:', options: ['Guardar um valor que pode ser usado pelo algoritmo.', 'Substituir o teclado do computador.', 'Desenhar automaticamente um fluxograma.'], answer: 0, explanation: 'Variáveis armazenam dados, como nomes, números e resultados.' },
+  { topic: 'Pseudocódigo', question: 'Qual estrutura é adequada para repetir uma ação?', options: ['ENQUANTO ou PARA', 'INÍCIO ou FIM', 'LEIA ou ESCREVA'], answer: 0, explanation: 'Laços de repetição executam um bloco várias vezes.' }
+];
+
+const dailyChallenges = [
+  { type: 'AQUECIMENTO', title: 'O caminho até a escola', text: 'Liste, em ordem, cinco passos para sair de casa e chegar à escola. Depois, identifique qual passo depende de uma condição.', hint: 'Pense em algo como: se estiver chovendo, então levar guarda-chuva.' },
+  { type: 'DESAFIO DE LÓGICA', title: 'Par ou ímpar?', text: 'Escreva um pseudocódigo que leia um número e informe se ele é par ou ímpar.', hint: 'Use o operador MOD: se o resto da divisão por 2 for zero, o número é par.' },
+  { type: 'PENSAMENTO COMPUTACIONAL', title: 'Quebre o problema', text: 'Escolha uma tarefa do seu dia e divida-a em três partes menores que poderiam virar funções.', hint: 'Exemplo: preparar um sanduíche pode virar separar ingredientes, montar e guardar.' },
+  { type: 'ALGORITMO', title: 'Adivinhe o número', text: 'Imagine um jogo em que o computador escolhe um número de 1 a 10. Descreva os passos para uma pessoa tentar acertar.', hint: 'Inclua uma repetição e uma dica: maior ou menor.' }
 ];
 ---
 
@@ -28,98 +27,109 @@ const questions = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <title>Training · Lógica de programação</title>
-    <meta name="description" content="Questionário interativo sobre pseudocódigo, algoritmos e lógica de programação." />
+    <meta name="description" content="Aprenda lógica de programação com conteúdos, questionários e desafios diários." />
   </head>
   <body>
-    <main class="shell">
-      <header>
-        <p class="eyebrow">TRAINING / FUNDAMENTOS</p>
-        <h1>Pense antes de programar.</h1>
-        <p class="intro">Teste seus conhecimentos sobre pseudocódigo, algoritmos e lógica de programação.</p>
-      </header>
+    <header class="topbar">
+      <a class="brand" href="#inicio"><span class="brand-mark">{ }</span><span>training<span class="brand-dot">.</span></span></a>
+      <nav aria-label="Navegação principal">
+        <a class="active" href="#inicio">Início</a>
+        <a href="#conteudos">Conteúdos</a>
+        <a href="#questionario">Questionário</a>
+        <a href="#desafio">Desafio diário</a>
+      </nav>
+      <a class="profile" href="#questionario" aria-label="Começar questionário">Começar <span>↗</span></a>
+    </header>
 
-      <section class="card quiz" aria-labelledby="quiz-title">
-        <div class="quiz-head">
-          <div>
-            <p class="eyebrow">QUESTIONÁRIO</p>
-            <h2 id="quiz-title">Fundamentos da lógica</h2>
-          </div>
-          <span id="progress">0 / {questions.length}</span>
+    <main>
+      <section class="hero wrap" id="inicio">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span> APRENDER FAZENDO</p>
+          <h1>Seu próximo<br /><em>passo</em> começa aqui.</h1>
+          <p class="lead">Uma trilha prática para entender algoritmos, dominar o pseudocódigo e pensar como quem programa.</p>
+          <div class="hero-actions"><a class="button primary" href="#questionario">Começar a aprender <span>→</span></a><a class="text-link" href="#conteudos">Explorar conteúdos <span>↓</span></a></div>
         </div>
-        <div id="questions">
-          {questions.map((question, index) => (
-            <fieldset class="question" data-answer={question.answer}>
-              <legend><span>{String(index + 1).padStart(2, '0')}</span>{question.title}</legend>
-              {question.options.map((option, optionIndex) => (
-                <label>
-                  <input type="radio" name={`question-${index}`} value={optionIndex} />
-                  <span>{option}</span>
-                </label>
-              ))}
-              <p class="feedback" aria-live="polite"></p>
-            </fieldset>
-          ))}
+        <div class="hero-art" aria-label="Ilustração de um algoritmo">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="code-card"><div class="code-top"><span></span><span></span><span></span><small>algoritmo.pseudo</small></div><div class="code-line"><i>01</i><b>INÍCIO</b></div><div class="code-line indent"><i>02</i><span>LEIA</span> <strong>idade</strong></div><div class="code-line indent"><i>03</i><span>SE</span> <strong>idade</strong> <span>&gt;=</span> <strong>18</strong></div><div class="code-line deeper"><i>04</i><span>ESCREVA</span> <mark>"pode entrar"</mark></div><div class="code-line"><i>05</i><b>FIM</b></div></div>
+          <span class="float-tag tag-one">pensar</span><span class="float-tag tag-two">testar</span><span class="float-tag tag-three">resolver</span>
         </div>
-        <button id="check" type="button">Corrigir respostas <span>→</span></button>
-        <p id="result" class="result" aria-live="polite"></p>
       </section>
 
-      <footer><span>Astro</span><span>•</span><span>Aprender fazendo</span></footer>
+      <section class="stats wrap"><div><strong>03</strong><span>trilhas de conteúdo</span></div><div><strong>06</strong><span>questões práticas</span></div><div><strong>∞</strong><span>possibilidades</span></div><div class="stats-note">Aprenda no seu ritmo<br /><span>um desafio por dia.</span></div></section>
+
+      <section class="section wrap" id="conteudos">
+        <div class="section-heading"><div><p class="eyebrow">FUNDAMENTOS</p><h2>Construa uma base<br /><em>sólida.</em></h2></div><p>Antes de escrever código, aprenda a organizar ideias. Cada conteúdo foi pensado para você praticar um conceito por vez.</p></div>
+        <div class="topic-grid">{topics.map((topic, index) => <article class:list={['topic-card', index === 1 && 'featured']}><div class="topic-number">{topic.icon}</div><h3>{topic.title}</h3><p>{topic.text}</p><a href="#questionario">Estudar agora <span>→</span></a></article>)}</div>
+      </section>
+
+      <section class="challenge wrap" id="desafio">
+        <div class="challenge-icon">✦</div><div class="challenge-copy"><p class="eyebrow">DESAFIO DIÁRIO <span id="challenge-date"></span></p><h2 id="challenge-title">O caminho até a escola</h2><p id="challenge-text">Liste, em ordem, cinco passos para sair de casa e chegar à escola. Depois, identifique qual passo depende de uma condição.</p><details><summary>Ver uma pista</summary><p id="challenge-hint">Pense em algo como: se estiver chovendo, então levar guarda-chuva.</p></details></div><div class="challenge-action"><span id="challenge-type">AQUECIMENTO</span><button id="complete-challenge" type="button">Marcar como feito <span>✓</span></button><p id="challenge-status"></p></div>
+      </section>
+
+      <section class="section quiz-section wrap" id="questionario">
+        <div class="section-heading quiz-heading"><div><p class="eyebrow">PRATIQUE AGORA</p><h2>Teste seu<br /><em>raciocínio.</em></h2></div><div class="score-badge"><strong id="question-count">01</strong><span>/ 06<br />questões</span></div></div>
+        <div class="quiz-card"><div class="quiz-meta"><span id="question-topic">ALGORITMOS</span><span id="quiz-progress">1 de 6</span></div><div class="progress-track"><span id="progress-bar"></span></div><h3 id="question-title">Qual definição melhor descreve um algoritmo?</h3><div id="options" class="options"></div><p id="explanation" class="explanation"></p><div class="quiz-footer"><span id="quiz-feedback">Escolha uma alternativa para continuar.</span><button id="next-question" class="button primary" type="button" disabled>Próxima questão <span>→</span></button></div></div>
+      </section>
     </main>
+
+    <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#inicio"><span class="brand-mark">{ }</span><span>training<span class="brand-dot">.</span></span></a><p>Pequenos passos. Grandes algoritmos.</p><span>© 2026</span></div></footer>
   </body>
 </html>
 
-<script>
-  const button = document.querySelector('#check');
-  const result = document.querySelector('#result');
-  const progress = document.querySelector('#progress');
-  const questions = [...document.querySelectorAll('.question')];
+<script define:vars={{ questions, dailyChallenges }}>
+  const $ = (selector) => document.querySelector(selector);
+  const today = new Date();
+  const dayIndex = Math.floor((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(2026, 0, 1)) / 86400000);
+  const challenge = dailyChallenges[((dayIndex % dailyChallenges.length) + dailyChallenges.length) % dailyChallenges.length];
+  $('#challenge-title').textContent = challenge.title;
+  $('#challenge-text').textContent = challenge.text;
+  $('#challenge-hint').textContent = challenge.hint;
+  $('#challenge-type').textContent = challenge.type;
+  $('#challenge-date').textContent = `· ${today.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '')}`;
+  if (localStorage.getItem(`challenge-${today.toISOString().slice(0, 10)}`)) { $('#challenge-status').textContent = 'Desafio concluído hoje ✓'; $('#complete-challenge').classList.add('done'); }
+  $('#complete-challenge').addEventListener('click', () => { localStorage.setItem(`challenge-${today.toISOString().slice(0, 10)}`, 'done'); $('#challenge-status').textContent = 'Desafio concluído hoje ✓'; $('#complete-challenge').classList.add('done'); });
 
-  button?.addEventListener('click', () => {
-    let score = 0;
-    let answered = 0;
-    questions.forEach((question) => {
-      const answer = question.querySelector('input:checked');
-      const feedback = question.querySelector('.feedback');
-      if (answer) {
-        answered++;
-        const correct = Number(answer.value) === Number(question.dataset.answer);
-        score += correct ? 1 : 0;
-        feedback.textContent = correct ? 'Correto.' : 'Revise este conceito.';
-        feedback.className = `feedback ${correct ? 'ok' : 'error'}`;
-      } else {
-        feedback.textContent = 'Escolha uma alternativa.';
-        feedback.className = 'feedback error';
-      }
-    });
-    progress.textContent = `${answered} / ${questions.length}`;
-    result.textContent = `Você acertou ${score} de ${questions.length}. ${score === questions.length ? 'Excelente trabalho!' : 'Continue praticando.'}`;
-  });
+  let current = 0;
+  let score = 0;
+  const renderQuestion = () => {
+    const item = questions[current];
+    $('#question-count').textContent = String(current + 1).padStart(2, '0');
+    $('#quiz-progress').textContent = `${current + 1} de ${questions.length}`;
+    $('#progress-bar').style.width = `${((current + 1) / questions.length) * 100}%`;
+    $('#question-topic').textContent = item.topic.toUpperCase();
+    $('#question-title').textContent = item.question;
+    $('#explanation').textContent = '';
+    $('#quiz-feedback').textContent = 'Escolha uma alternativa para continuar.';
+    $('#next-question').disabled = true;
+    $('#next-question').textContent = current === questions.length - 1 ? 'Ver resultado →' : 'Próxima questão →';
+    $('#options').innerHTML = item.options.map((option, index) => `<button class="option" type="button" data-index="${index}"><span>${String.fromCharCode(65 + index)}</span>${option}</button>`).join('');
+    document.querySelectorAll('.option').forEach((option) => option.addEventListener('click', () => choose(option)));
+  };
+  const choose = (selected) => {
+    const item = questions[current];
+    document.querySelectorAll('.option').forEach((option) => { option.disabled = true; if (Number(option.dataset.index) === item.answer) option.classList.add('correct'); });
+    const isCorrect = Number(selected.dataset.index) === item.answer;
+    if (isCorrect) { score++; selected.classList.add('correct'); $('#quiz-feedback').textContent = 'Muito bem! Resposta correta.'; } else { selected.classList.add('wrong'); $('#quiz-feedback').textContent = 'Quase! Veja a resposta correta acima.'; }
+    $('#explanation').textContent = item.explanation;
+    $('#next-question').disabled = false;
+  };
+  $('#next-question').addEventListener('click', () => { if (current < questions.length - 1) { current++; renderQuestion(); } else { $('#question-title').textContent = `Você acertou ${score} de ${questions.length}!`; $('#options').innerHTML = `<div class="result-box"><span>${score >= 5 ? '✦' : '→'}</span><div><strong>${score >= 5 ? 'Excelente raciocínio.' : 'Continue praticando.'}</strong><p>${score >= 5 ? 'Você já está construindo uma ótima base.' : 'Revise os conteúdos e tente novamente.'}</p></div></div>`; $('#explanation').textContent = ''; $('#next-question').textContent = 'Refazer questionário ↻'; $('#next-question').onclick = () => { current = 0; score = 0; renderQuestion(); }; }); });
+  renderQuestion();
 </script>
 
 <style>
-  :global(*) { box-sizing: border-box; }
-  :global(body) { margin: 0; background: #f4f1eb; color: #17221d; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
-  .shell { max-width: 900px; margin: 0 auto; padding: 70px 24px 35px; }
-  header { max-width: 670px; margin-bottom: 42px; }
-  .eyebrow { color: #668b75; font-size: .72rem; font-weight: 800; letter-spacing: .18em; margin: 0 0 16px; }
-  h1 { font-family: Georgia, serif; font-size: clamp(2.8rem, 8vw, 5.6rem); font-weight: 400; letter-spacing: -.06em; line-height: .95; margin: 0 0 22px; }
-  h2 { font-family: Georgia, serif; font-size: 2rem; font-weight: 400; margin: 0; }
-  .intro { color: #53625a; font-size: 1.15rem; line-height: 1.6; max-width: 520px; }
-  .card { background: #fffdf9; border: 1px solid #e5e0d8; border-radius: 18px; box-shadow: 0 18px 50px #26352d0d; }
-  .quiz { padding: clamp(22px, 5vw, 48px); }
-  .quiz-head { align-items: start; border-bottom: 1px solid #e5e0d8; display: flex; justify-content: space-between; margin-bottom: 8px; padding-bottom: 25px; }
-  #progress { color: #668b75; font-size: .85rem; font-weight: 700; }
-  fieldset { border: 0; border-bottom: 1px solid #e5e0d8; margin: 0; padding: 28px 0; }
-  legend { font-size: 1.05rem; font-weight: 700; line-height: 1.5; padding: 0; width: 100%; }
-  legend span { color: #b0b5ad; display: inline-block; font-size: .78rem; margin-right: 15px; }
-  label { align-items: center; border: 1px solid #dddcd5; border-radius: 9px; cursor: pointer; display: flex; gap: 12px; margin-top: 12px; padding: 13px 15px; transition: .2s; }
-  label:hover, label:has(input:checked) { background: #eef4ee; border-color: #86a992; }
-  input { accent-color: #527a60; }
-  .feedback { font-size: .82rem; margin: 12px 0 0 5px; min-height: 1em; }
-  .ok { color: #3f7950; } .error { color: #a24f45; }
-  button { background: #203c2b; border: 0; border-radius: 9px; color: white; cursor: pointer; font-size: .95rem; font-weight: 700; margin-top: 28px; padding: 15px 19px; }
-  button span { font-size: 1.2rem; margin-left: 13px; }
-  .result { color: #527a60; font-weight: 700; min-height: 1.3em; }
-  footer { color: #89938b; display: flex; gap: 10px; justify-content: center; font-size: .75rem; margin-top: 28px; }
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,500&display=swap');
+  :global(*) { box-sizing: border-box; } :global(html) { scroll-behavior: smooth; } :global(body) { margin: 0; background: #f7f6f1; color: #1c2921; font-family: 'DM Sans', sans-serif; }
+  :global(a) { color: inherit; text-decoration: none; } .wrap { max-width: 1180px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+  .topbar { align-items: center; border-bottom: 1px solid #e5e6df; display: flex; height: 76px; justify-content: space-between; padding: 0 max(28px, calc((100vw - 1180px) / 2)); position: sticky; top: 0; z-index: 10; background: #f7f6f1eF; backdrop-filter: blur(12px); }
+  .brand { align-items: center; display: flex; font-size: 1.25rem; font-weight: 700; gap: 9px; letter-spacing: -.04em; } .brand-mark { align-items: center; background: #cbe1ca; border-radius: 7px; color: #3f754f; display: inline-flex; font-family: 'DM Mono'; font-size: .73rem; height: 31px; justify-content: center; letter-spacing: -.15em; width: 37px; } .brand-dot { color: #6caa71; } nav { display: flex; gap: 28px; } nav a { color: #718078; font-size: .82rem; } nav a:hover, nav .active { color: #1c2921; } .profile { color: #4d7356; font-size: .83rem; font-weight: 700; } .profile span { margin-left: 8px; }
+  .hero { display: grid; gap: 50px; grid-template-columns: 1fr 1fr; min-height: 570px; padding-top: 100px; padding-bottom: 74px; } .hero-copy { padding-top: 25px; } .eyebrow { color: #6a9570; font-family: 'DM Mono', monospace; font-size: .67rem; font-weight: 500; letter-spacing: .14em; margin: 0 0 18px; } .pulse { background: #79b77d; border-radius: 50%; box-shadow: 0 0 0 5px #d9edd9; display: inline-block; height: 7px; margin-right: 8px; width: 7px; } h1, h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; letter-spacing: -.06em; } h1 { font-size: clamp(3.4rem, 7vw, 6.2rem); line-height: .98; margin: 0 0 25px; } h1 em, h2 em { color: #669b6b; font-style: italic; } .lead { color: #6d7972; font-size: 1.04rem; line-height: 1.7; max-width: 410px; } .hero-actions { align-items: center; display: flex; gap: 25px; margin-top: 37px; } .button { border: 0; border-radius: 7px; cursor: pointer; display: inline-block; font-family: inherit; font-size: .82rem; font-weight: 700; padding: 15px 19px; } .button.primary { background: #23432d; color: #fff; } .button.primary span { font-size: 1.1rem; margin-left: 17px; } .text-link { color: #52785b; font-size: .8rem; font-weight: 700; } .text-link span { font-size: 1rem; margin-left: 9px; }
+  .hero-art { align-items: center; display: flex; justify-content: center; min-height: 390px; position: relative; } .orbit { border: 1px solid #c8dcc7; border-radius: 50%; position: absolute; transform: rotate(-22deg); } .orbit-one { height: 380px; width: 245px; } .orbit-two { height: 245px; transform: rotate(67deg); width: 380px; } .code-card { background: #203a29; border-radius: 12px; box-shadow: 12px 22px 40px #203a2930; color: #dfebdd; font-family: 'DM Mono', monospace; font-size: .75rem; padding: 0 25px 25px; position: relative; transform: rotate(3deg); width: 330px; z-index: 2; } .code-top { align-items: center; border-bottom: 1px solid #ffffff18; display: flex; gap: 6px; height: 51px; margin: 0 -25px 20px; padding: 0 19px; } .code-top span { background: #628c69; border-radius: 50%; height: 6px; width: 6px; } .code-top span:nth-child(2) { background: #b8b975; } .code-top span:nth-child(3) { background: #b7d5b6; } .code-top small { color: #849a87; font-size: .57rem; margin-left: 13px; } .code-line { line-height: 2.25; } .code-line i { color: #769079; font-style: normal; margin-right: 22px; } .code-line b { color: #e7cb8c; font-weight: 500; } .code-line span { color: #b6dab0; } .code-line strong { color: #d2afda; font-weight: 400; } .code-line mark { background: transparent; color: #e7cb8c; } .indent { padding-left: 13px; } .deeper { padding-left: 34px; } .float-tag { background: #f0eee6; border-radius: 20px; box-shadow: 0 7px 15px #30483214; color: #66846b; font-size: .68rem; font-weight: 700; padding: 8px 13px; position: absolute; z-index: 3; } .tag-one { left: 8%; top: 13%; } .tag-two { bottom: 15%; right: 5%; } .tag-three { background: #dcebd8; right: 1%; top: 25%; }
+  .stats { border-bottom: 1px solid #e3e6df; border-top: 1px solid #e3e6df; display: grid; grid-template-columns: repeat(3, 1fr) 1.4fr; padding-top: 24px; padding-bottom: 24px; } .stats div { border-right: 1px solid #e3e6df; display: flex; flex-direction: column; gap: 4px; } .stats div:not(:first-child) { padding-left: 35px; } .stats strong { font-family: 'Playfair Display'; font-size: 1.8rem; font-weight: 400; } .stats span { color: #8a958e; font-size: .67rem; } .stats-note { border: 0 !important; color: #6b8470; font-size: .76rem; line-height: 1.5; padding-left: 52px !important; } .stats-note span { color: #a1aaa3; }
+  .section { padding-top: 125px; padding-bottom: 100px; } .section-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 52px; } h2 { font-size: clamp(2.7rem, 5vw, 4.5rem); line-height: .97; margin: 0; } .section-heading > p { color: #77817b; font-size: .91rem; line-height: 1.65; margin: 0 0 5px; max-width: 330px; } .topic-grid { display: grid; gap: 17px; grid-template-columns: repeat(3, 1fr); } .topic-card { background: #fff; border: 1px solid #e7e9e3; border-radius: 10px; min-height: 255px; padding: 25px; transition: transform .2s, box-shadow .2s; } .topic-card:hover { box-shadow: 0 15px 30px #52675512; transform: translateY(-4px); } .topic-card.featured { background: #dcebd8; border-color: #dcebd8; } .topic-number { color: #76a27b; font-family: 'DM Mono'; font-size: .65rem; } .topic-card h3 { font-family: 'Playfair Display'; font-size: 1.65rem; font-weight: 400; margin: 52px 0 12px; } .topic-card p { color: #77817b; font-size: .79rem; line-height: 1.6; margin: 0 0 22px; max-width: 260px; } .topic-card a { color: #52785b; font-size: .73rem; font-weight: 700; } .topic-card a span { margin-left: 10px; }
+  .challenge { align-items: center; background: #23432d; border-radius: 12px; color: #fff; display: grid; gap: 28px; grid-template-columns: 75px 1fr 220px; padding-top: 42px; padding-bottom: 42px; } .challenge-icon { align-items: center; background: #315a3b; border-radius: 50%; color: #d2e9ca; display: flex; font-size: 2rem; height: 60px; justify-content: center; width: 60px; } .challenge .eyebrow { color: #9bc399; margin-bottom: 12px; } .challenge .eyebrow span { color: #aabdad; margin-left: 8px; } .challenge h2 { font-size: 2.2rem; margin-bottom: 10px; } .challenge-copy > p:not(.eyebrow) { color: #bdd0bb; font-size: .84rem; line-height: 1.55; margin: 0; max-width: 580px; } details { color: #9fc6a0; font-size: .73rem; margin-top: 17px; } summary { cursor: pointer; } details p { color: #b7cdb4; margin: 10px 0 0; } .challenge-action { border-left: 1px solid #ffffff25; padding-left: 26px; } .challenge-action > span { color: #a9c9a9; display: block; font-family: 'DM Mono'; font-size: .6rem; letter-spacing: .13em; margin-bottom: 17px; } .challenge-action button { background: #d9edd5; border: 0; border-radius: 6px; color: #23432d; cursor: pointer; font-family: inherit; font-size: .73rem; font-weight: 700; padding: 12px 14px; } .challenge-action button span { margin-left: 12px; } .challenge-action button.done { background: #8dbd91; } #challenge-status { color: #b8d7b8; font-size: .7rem; margin: 12px 0 0; }
+  .quiz-section { padding-bottom: 130px; } .quiz-heading { margin-bottom: 38px; } .score-badge { align-items: center; background: #e5f0e2; border-radius: 50%; color: #5b8964; display: flex; height: 73px; justify-content: center; width: 73px; } .score-badge strong { font-family: 'Playfair Display'; font-size: 1.7rem; font-weight: 400; } .score-badge span { font-size: .52rem; line-height: 1.3; margin-left: 4px; } .quiz-card { background: #fff; border: 1px solid #e7e9e3; border-radius: 10px; padding: 35px 42px 27px; } .quiz-meta { color: #75a07b; display: flex; font-family: 'DM Mono'; font-size: .62rem; justify-content: space-between; } .progress-track { background: #edf1eb; border-radius: 4px; height: 4px; margin: 14px 0 34px; } .progress-track span { background: #77aa7b; border-radius: 4px; display: block; height: 100%; transition: width .3s; } .quiz-card h3 { font-family: 'Playfair Display'; font-size: 1.85rem; font-weight: 400; line-height: 1.2; margin: 0 0 27px; max-width: 700px; } .options { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; } .option { align-items: center; background: #fafbf8; border: 1px solid #e2e7df; border-radius: 6px; color: #52635a; cursor: pointer; display: flex; font-family: inherit; font-size: .78rem; line-height: 1.4; padding: 15px; text-align: left; transition: .2s; } .option:hover { border-color: #8db990; } .option span { align-items: center; border: 1px solid #b9c7ba; border-radius: 50%; color: #77927b; display: inline-flex; flex: 0 0 24px; font-family: 'DM Mono'; font-size: .62rem; height: 24px; justify-content: center; margin-right: 12px; } .option.correct { background: #e8f3e5; border-color: #8cbd8e; color: #3c7048; } .option.wrong { background: #f8e9e4; border-color: #d29a8d; color: #9a5148; } .explanation { color: #66846b; font-size: .75rem; line-height: 1.5; min-height: 18px; } .quiz-footer { align-items: center; border-top: 1px solid #e7e9e3; display: flex; justify-content: space-between; margin-top: 22px; padding-top: 20px; } .quiz-footer > span { color: #89958d; font-size: .7rem; } .quiz-footer button:disabled { background: #bfcbbf; cursor: not-allowed; } .result-box { align-items: center; background: #e8f3e5; border-radius: 8px; color: #3e7048; display: flex; gap: 15px; padding: 24px; } .result-box > span { font-size: 1.7rem; } .result-box strong { font-family: 'Playfair Display'; font-size: 1.4rem; font-weight: 400; } .result-box p { font-size: .75rem; margin: 5px 0 0; }
+  .footer { border-top: 1px solid #e3e6df; padding: 23px 0; } .footer-inner { align-items: center; display: flex; justify-content: space-between; } .footer p, .footer-inner > span { color: #9aa39d; font-size: .7rem; }
+  @media (max-width: 760px) { .topbar { height: 65px; } nav { display: none; } .hero { display: block; padding-top: 65px; } .hero-art { margin-top: 50px; min-height: 300px; } .code-card { transform: scale(.86) rotate(3deg); } .orbit-one { height: 290px; width: 195px; } .orbit-two { height: 195px; width: 290px; } .stats { grid-template-columns: 1fr 1fr; row-gap: 22px; } .stats div:nth-child(2) { border: 0; } .stats div:nth-child(3), .stats-note { border-top: 1px solid #e3e6df; padding-top: 18px; } .stats div:not(:first-child) { padding-left: 15px; } .stats-note { padding-left: 15px !important; } .section { padding-top: 80px; padding-bottom: 70px; } .section-heading { align-items: start; display: block; } .section-heading > p { margin-top: 25px; } .topic-grid, .options { grid-template-columns: 1fr; } .challenge { grid-template-columns: 1fr; padding-top: 30px; padding-bottom: 30px; } .challenge-action { border-left: 0; border-top: 1px solid #ffffff25; padding: 22px 0 0; } .quiz-card { padding: 25px 20px; } .quiz-footer { align-items: start; flex-direction: column; gap: 18px; } .footer-inner { gap: 10px; } .footer p { display: none; } }
 </style>
