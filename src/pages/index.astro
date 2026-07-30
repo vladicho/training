@@ -35,6 +35,7 @@ const dailyChallenges = [
       <nav aria-label="Navegação principal">
         <a class="active" href="#inicio">Início</a>
         <a href="#conteudos">Conteúdos</a>
+        <a href="#laboratorio">Laboratório</a>
         <a href="#questionario">Questionário</a>
         <a href="#desafio">Desafio diário</a>
       </nav>
@@ -65,6 +66,23 @@ const dailyChallenges = [
 
       <section class="challenge wrap" id="desafio">
         <div class="challenge-icon">✦</div><div class="challenge-copy"><p class="eyebrow">DESAFIO DIÁRIO <span id="challenge-date"></span></p><h2 id="challenge-title">O caminho até a escola</h2><p id="challenge-text">Liste, em ordem, cinco passos para sair de casa e chegar à escola. Depois, identifique qual passo depende de uma condição.</p><details><summary>Ver uma pista</summary><p id="challenge-hint">Pense em algo como: se estiver chovendo, então levar guarda-chuva.</p></details></div><div class="challenge-action"><span id="challenge-type">AQUECIMENTO</span><button id="complete-challenge" type="button">Marcar como feito <span>✓</span></button><p id="challenge-status"></p></div>
+      </section>
+
+      <section class="section lab-section wrap" id="laboratorio">
+        <div class="section-heading"><div><p class="eyebrow">MÃO NA MASSA</p><h2>Seu primeiro<br /><em>laboratório.</em></h2></div><p>Escreva pseudocódigo, execute no navegador e veja o raciocínio acontecendo passo a passo.</p></div>
+        <div class="lab-card">
+          <div class="lab-toolbar"><div class="lab-file"><span class="file-dot"></span> meu_algoritmo.pseudo</div><div class="lab-actions"><button class="example-button" data-example="soma" type="button">Exemplo: soma</button><button class="example-button" data-example="idade" type="button">Exemplo: decisão</button><button id="run-code" class="run-button" type="button"><span>▶</span> Executar</button></div></div>
+          <div class="lab-grid"><div class="editor-wrap"><div class="line-numbers" id="line-numbers">01<br />02<br />03<br />04<br />05<br />06<br />07</div><textarea id="code-editor" spellcheck="false" aria-label="Editor de pseudocódigo">INÍCIO
+LEIA nome
+LEIA nota
+SE nota &gt;= 7 ENTÃO
+  ESCREVA "Parabéns, " + nome
+SENÃO
+  ESCREVA "Continue praticando, " + nome
+FIMSE
+FIM</textarea></div><div class="console-wrap"><div class="console-head"><span>CONSOLE</span><span id="console-state">pronto</span></div><div id="console-output" class="console-output"><p class="console-muted">A saída do seu algoritmo<br />aparecerá aqui.</p></div><div class="input-row"><label for="program-input">Entrada</label><input id="program-input" value="Ana, 8" aria-label="Valores de entrada separados por vírgula" /><span>↵</span></div></div></div>
+          <div class="lab-help"><span>Atalhos: <kbd>LEIA</kbd> entrada · <kbd>ESCREVA</kbd> saída · <kbd>SE</kbd> decisão</span><span id="run-time">Pronto para executar</span></div>
+        </div>
       </section>
 
       <section class="section quiz-section wrap" id="questionario">
@@ -126,6 +144,53 @@ const dailyChallenges = [
     $('#next-question').textContent = 'Refazer questionário ↻';
     $('#next-question').onclick = () => { current = 0; score = 0; renderQuestion(); };
   });
+
+  const examples = {
+    soma: `INÍCIO\nLEIA primeiro\nLEIA segundo\nESCREVA "Resultado: " + primeiro + segundo\nFIM`,
+    idade: `INÍCIO\nLEIA idade\nSE idade >= 18 ENTÃO\n  ESCREVA "Você é maior de idade."\nSENÃO\n  ESCREVA "Você ainda é menor de idade."\nFIMSE\nFIM`
+  };
+  const editor = $('#code-editor');
+  const output = $('#console-output');
+  const state = $('#console-state');
+  const input = $('#program-input');
+  const valueOf = (value, variables) => {
+    const clean = value.trim();
+    if ((clean.startsWith('"') && clean.endsWith('"')) || (clean.startsWith("'") && clean.endsWith("'"))) return clean.slice(1, -1);
+    if (Object.prototype.hasOwnProperty.call(variables, clean)) return variables[clean];
+    const number = Number(clean);
+    return Number.isNaN(number) ? clean : number;
+  };
+  const expression = (source, variables) => source.split('+').map((part) => valueOf(part, variables)).join('');
+  const condition = (source, variables) => {
+    const match = source.match(/^(.+?)\s*(>=|<=|==|!=|>|<)\s*(.+)$/);
+    if (!match) return Boolean(valueOf(source, variables));
+    const left = valueOf(match[1], variables); const right = valueOf(match[3], variables);
+    if (match[2] === '>=') return Number(left) >= Number(right); if (match[2] === '<=') return Number(left) <= Number(right);
+    if (match[2] === '==') return String(left) === String(right); if (match[2] === '!=') return String(left) !== String(right);
+    if (match[2] === '>') return Number(left) > Number(right); return Number(left) < Number(right);
+  };
+  const runProgram = () => {
+    const lines = editor.value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    const variables = {}; const inputs = input.value.split(',').map((item) => item.trim()); let inputIndex = 0; const messages = [];
+    try {
+      for (let index = 0; index < lines.length; index++) {
+        const line = lines[index];
+        if (/^LEIA\s+/i.test(line)) { const name = line.replace(/^LEIA\s+/i, '').trim(); const raw = inputs[inputIndex++] ?? ''; variables[name] = raw !== '' && !Number.isNaN(Number(raw)) ? Number(raw) : raw; continue; }
+        if (/^SE\s+/i.test(line)) {
+          const test = line.replace(/^SE\s+/i, '').replace(/\s+ENTÃO$/i, ''); const passed = condition(test, variables);
+          if (!passed) { while (index < lines.length && !/^SENÃO$/i.test(lines[index]) && !/^FIMSE$/i.test(lines[index])) index++; if (/^SENÃO$/i.test(lines[index])) continue; }
+          continue;
+        }
+        if (/^SENÃO$/i.test(line)) { while (index < lines.length && !/^FIMSE$/i.test(lines[index])) index++; continue; }
+        if (/^ESCREVA\s+/i.test(line)) { messages.push(expression(line.replace(/^ESCREVA\s+/i, ''), variables)); }
+      }
+      output.innerHTML = messages.length ? messages.map((message) => `<p><span>›</span> ${message}</p>`).join('') : '<p class="console-muted">O algoritmo terminou sem saída.</p>';
+      state.textContent = 'concluído'; state.className = 'success'; $('#run-time').textContent = `${messages.length} saída${messages.length === 1 ? '' : 's'} gerada${messages.length === 1 ? '' : 's'}`;
+    } catch (error) { output.innerHTML = `<p class="console-error">× ${error.message}</p>`; state.textContent = 'erro'; state.className = 'error-state'; }
+  };
+  $('#run-code').addEventListener('click', runProgram);
+  document.querySelectorAll('.example-button').forEach((button) => button.addEventListener('click', () => { editor.value = examples[button.dataset.example]; input.value = button.dataset.example === 'soma' ? '8, 5' : '18'; state.textContent = 'pronto'; state.className = ''; }));
+  editor.addEventListener('input', () => { $('#line-numbers').innerHTML = editor.value.split(/\r?\n/).map((_, index) => String(index + 1).padStart(2, '0')).join('<br />'); });
   renderQuestion();
 </script>
 
@@ -141,6 +206,7 @@ const dailyChallenges = [
   .section { padding-top: 125px; padding-bottom: 100px; } .section-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 52px; } h2 { font-size: clamp(2.7rem, 5vw, 4.5rem); line-height: .97; margin: 0; } .section-heading > p { color: #77817b; font-size: .91rem; line-height: 1.65; margin: 0 0 5px; max-width: 330px; } .topic-grid { display: grid; gap: 17px; grid-template-columns: repeat(3, 1fr); } .topic-card { background: #fff; border: 1px solid #e7e9e3; border-radius: 10px; min-height: 255px; padding: 25px; transition: transform .2s, box-shadow .2s; } .topic-card:hover { box-shadow: 0 15px 30px #52675512; transform: translateY(-4px); } .topic-card.featured { background: #dcebd8; border-color: #dcebd8; } .topic-number { color: #76a27b; font-family: 'DM Mono'; font-size: .65rem; } .topic-card h3 { font-family: 'Playfair Display'; font-size: 1.65rem; font-weight: 400; margin: 52px 0 12px; } .topic-card p { color: #77817b; font-size: .79rem; line-height: 1.6; margin: 0 0 22px; max-width: 260px; } .topic-card a { color: #52785b; font-size: .73rem; font-weight: 700; } .topic-card a span { margin-left: 10px; }
   .challenge { align-items: center; background: #23432d; border-radius: 12px; color: #fff; display: grid; gap: 28px; grid-template-columns: 75px 1fr 220px; padding-top: 42px; padding-bottom: 42px; } .challenge-icon { align-items: center; background: #315a3b; border-radius: 50%; color: #d2e9ca; display: flex; font-size: 2rem; height: 60px; justify-content: center; width: 60px; } .challenge .eyebrow { color: #9bc399; margin-bottom: 12px; } .challenge .eyebrow span { color: #aabdad; margin-left: 8px; } .challenge h2 { font-size: 2.2rem; margin-bottom: 10px; } .challenge-copy > p:not(.eyebrow) { color: #bdd0bb; font-size: .84rem; line-height: 1.55; margin: 0; max-width: 580px; } details { color: #9fc6a0; font-size: .73rem; margin-top: 17px; } summary { cursor: pointer; } details p { color: #b7cdb4; margin: 10px 0 0; } .challenge-action { border-left: 1px solid #ffffff25; padding-left: 26px; } .challenge-action > span { color: #a9c9a9; display: block; font-family: 'DM Mono'; font-size: .6rem; letter-spacing: .13em; margin-bottom: 17px; } .challenge-action button { background: #d9edd5; border: 0; border-radius: 6px; color: #23432d; cursor: pointer; font-family: inherit; font-size: .73rem; font-weight: 700; padding: 12px 14px; } .challenge-action button span { margin-left: 12px; } .challenge-action button.done { background: #8dbd91; } #challenge-status { color: #b8d7b8; font-size: .7rem; margin: 12px 0 0; }
   .quiz-section { padding-bottom: 130px; } .quiz-heading { margin-bottom: 38px; } .score-badge { align-items: center; background: #e5f0e2; border-radius: 50%; color: #5b8964; display: flex; height: 73px; justify-content: center; width: 73px; } .score-badge strong { font-family: 'Playfair Display'; font-size: 1.7rem; font-weight: 400; } .score-badge span { font-size: .52rem; line-height: 1.3; margin-left: 4px; } .quiz-card { background: #fff; border: 1px solid #e7e9e3; border-radius: 10px; padding: 35px 42px 27px; } .quiz-meta { color: #75a07b; display: flex; font-family: 'DM Mono'; font-size: .62rem; justify-content: space-between; } .progress-track { background: #edf1eb; border-radius: 4px; height: 4px; margin: 14px 0 34px; } .progress-track span { background: #77aa7b; border-radius: 4px; display: block; height: 100%; transition: width .3s; } .quiz-card h3 { font-family: 'Playfair Display'; font-size: 1.85rem; font-weight: 400; line-height: 1.2; margin: 0 0 27px; max-width: 700px; } .options { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; } .option { align-items: center; background: #fafbf8; border: 1px solid #e2e7df; border-radius: 6px; color: #52635a; cursor: pointer; display: flex; font-family: inherit; font-size: .78rem; line-height: 1.4; padding: 15px; text-align: left; transition: .2s; } .option:hover { border-color: #8db990; } .option span { align-items: center; border: 1px solid #b9c7ba; border-radius: 50%; color: #77927b; display: inline-flex; flex: 0 0 24px; font-family: 'DM Mono'; font-size: .62rem; height: 24px; justify-content: center; margin-right: 12px; } .option.correct { background: #e8f3e5; border-color: #8cbd8e; color: #3c7048; } .option.wrong { background: #f8e9e4; border-color: #d29a8d; color: #9a5148; } .explanation { color: #66846b; font-size: .75rem; line-height: 1.5; min-height: 18px; } .quiz-footer { align-items: center; border-top: 1px solid #e7e9e3; display: flex; justify-content: space-between; margin-top: 22px; padding-top: 20px; } .quiz-footer > span { color: #89958d; font-size: .7rem; } .quiz-footer button:disabled { background: #bfcbbf; cursor: not-allowed; } .result-box { align-items: center; background: #e8f3e5; border-radius: 8px; color: #3e7048; display: flex; gap: 15px; padding: 24px; } .result-box > span { font-size: 1.7rem; } .result-box strong { font-family: 'Playfair Display'; font-size: 1.4rem; font-weight: 400; } .result-box p { font-size: .75rem; margin: 5px 0 0; }
+  .lab-section { padding-top: 45px; } .lab-card { background: #203a29; border-radius: 12px; box-shadow: 0 18px 45px #203a2922; color: #dcebd8; overflow: hidden; } .lab-toolbar { align-items: center; border-bottom: 1px solid #ffffff18; display: flex; justify-content: space-between; padding: 16px 20px; } .lab-file { color: #a8c2a8; font-family: 'DM Mono'; font-size: .66rem; } .file-dot { background: #d3b97d; border-radius: 50%; display: inline-block; height: 7px; margin-right: 9px; width: 7px; } .lab-actions { align-items: center; display: flex; gap: 8px; } .example-button { background: transparent; border: 1px solid #ffffff20; border-radius: 5px; color: #a5bba5; cursor: pointer; font-family: inherit; font-size: .62rem; padding: 9px 10px; } .example-button:hover { border-color: #98c49a; color: #d8e9d5; } .run-button { background: #cde6c8; border: 0; border-radius: 5px; color: #23432d; cursor: pointer; font-family: inherit; font-size: .68rem; font-weight: 700; padding: 10px 14px; } .run-button span { font-size: .58rem; margin-right: 6px; } .lab-grid { display: grid; grid-template-columns: 1.2fr .8fr; min-height: 285px; } .editor-wrap { background: #1c3325; display: flex; padding: 22px 0; } .line-numbers { color: #62806a; font-family: 'DM Mono'; font-size: .7rem; line-height: 2.05; padding: 0 18px 0 22px; text-align: right; user-select: none; } #code-editor { background: transparent; border: 0; color: #dbe9d5; font-family: 'DM Mono'; font-size: .71rem; line-height: 2.05; outline: none; overflow: auto; padding: 0 20px 0 0; resize: none; width: 100%; } .console-wrap { background: #172d20; border-left: 1px solid #ffffff14; display: flex; flex-direction: column; } .console-head { align-items: center; border-bottom: 1px solid #ffffff14; color: #85a389; display: flex; font-family: 'DM Mono'; font-size: .6rem; justify-content: space-between; padding: 15px 20px; } .console-head span:last-child { color: #b4c5a9; } .console-head .success { color: #a9d8a6; } .console-head .error-state { color: #e6a194; } .console-output { flex: 1; font-family: 'DM Mono'; font-size: .7rem; line-height: 1.7; padding: 20px; } .console-output p { color: #c2dbc0; margin: 0 0 8px; } .console-output p span { color: #a4d299; } .console-output .console-muted { color: #657d69; } .console-output .console-error { color: #e6a194; } .input-row { align-items: center; border-top: 1px solid #ffffff14; display: flex; gap: 10px; padding: 13px 20px; } .input-row label { color: #739077; font-family: 'DM Mono'; font-size: .6rem; } .input-row input { background: transparent; border: 0; color: #d9e8d5; font-family: 'DM Mono'; font-size: .67rem; outline: none; width: 100%; } .input-row > span { color: #739077; } .lab-help { align-items: center; color: #77927b; display: flex; font-family: 'DM Mono'; font-size: .59rem; justify-content: space-between; padding: 15px 20px; } kbd { background: #ffffff12; border-radius: 3px; color: #b5cbb2; padding: 3px 5px; } .lab-help span:last-child { color: #9fc69d; }
   .footer { border-top: 1px solid #e3e6df; padding: 23px 0; } .footer-inner { align-items: center; display: flex; justify-content: space-between; } .footer p, .footer-inner > span { color: #9aa39d; font-size: .7rem; }
-  @media (max-width: 760px) { .topbar { height: 65px; } nav { display: none; } .hero { display: block; padding-top: 65px; } .hero-art { margin-top: 50px; min-height: 300px; } .code-card { transform: scale(.86) rotate(3deg); } .orbit-one { height: 290px; width: 195px; } .orbit-two { height: 195px; width: 290px; } .stats { grid-template-columns: 1fr 1fr; row-gap: 22px; } .stats div:nth-child(2) { border: 0; } .stats div:nth-child(3), .stats-note { border-top: 1px solid #e3e6df; padding-top: 18px; } .stats div:not(:first-child) { padding-left: 15px; } .stats-note { padding-left: 15px !important; } .section { padding-top: 80px; padding-bottom: 70px; } .section-heading { align-items: start; display: block; } .section-heading > p { margin-top: 25px; } .topic-grid, .options { grid-template-columns: 1fr; } .challenge { grid-template-columns: 1fr; padding-top: 30px; padding-bottom: 30px; } .challenge-action { border-left: 0; border-top: 1px solid #ffffff25; padding: 22px 0 0; } .quiz-card { padding: 25px 20px; } .quiz-footer { align-items: start; flex-direction: column; gap: 18px; } .footer-inner { gap: 10px; } .footer p { display: none; } }
+  @media (max-width: 760px) { .topbar { height: 65px; } nav { display: none; } .hero { display: block; padding-top: 65px; } .hero-art { margin-top: 50px; min-height: 300px; } .code-card { transform: scale(.86) rotate(3deg); } .orbit-one { height: 290px; width: 195px; } .orbit-two { height: 195px; width: 290px; } .stats { grid-template-columns: 1fr 1fr; row-gap: 22px; } .stats div:nth-child(2) { border: 0; } .stats div:nth-child(3), .stats-note { border-top: 1px solid #e3e6df; padding-top: 18px; } .stats div:not(:first-child) { padding-left: 15px; } .stats-note { padding-left: 15px !important; } .section { padding-top: 80px; padding-bottom: 70px; } .section-heading { align-items: start; display: block; } .section-heading > p { margin-top: 25px; } .topic-grid, .options { grid-template-columns: 1fr; } .challenge { grid-template-columns: 1fr; padding-top: 30px; padding-bottom: 30px; } .challenge-action { border-left: 0; border-top: 1px solid #ffffff25; padding: 22px 0 0; } .lab-section { padding-top: 15px; } .lab-toolbar { align-items: start; flex-direction: column; gap: 15px; } .lab-actions { flex-wrap: wrap; } .lab-grid { grid-template-columns: 1fr; } .console-wrap { border-left: 0; border-top: 1px solid #ffffff14; min-height: 210px; } .lab-help { align-items: start; flex-direction: column; gap: 11px; line-height: 1.8; } .quiz-card { padding: 25px 20px; } .quiz-footer { align-items: start; flex-direction: column; gap: 18px; } .footer-inner { gap: 10px; } .footer p { display: none; } }
 </style>
