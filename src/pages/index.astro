@@ -1,7 +1,6 @@
 ---
-import fs from 'node:fs';
+import catalogText from '../../REPOSITORIOS_100.md?raw';
 
-const catalogText = fs.readFileSync(new URL('../../REPOSITORIOS_100.md', import.meta.url), 'utf-8');
 const repositoryCatalog = [...catalogText.matchAll(/^\d+\. \[(.+?)\]\((https?:\/\/[^)]+)\)$/gm)].map((match) => ({ name: match[1], url: match[2] }));
 
 const topics = [
