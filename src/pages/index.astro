@@ -1,4 +1,9 @@
 ---
+import fs from 'node:fs';
+
+const catalogText = fs.readFileSync(new URL('../../REPOSITORIOS_100.md', import.meta.url), 'utf-8');
+const repositoryCatalog = [...catalogText.matchAll(/^\d+\. \[(.+?)\]\((https?:\/\/[^)]+)\)$/gm)].map((match) => ({ name: match[1], url: match[2] }));
+
 const topics = [
   { icon: '01', title: 'Algoritmos', text: 'Aprenda a transformar problemas em passos claros e ordenados.' },
   { icon: '02', title: 'Pseudocódigo', text: 'Pratique soluções usando uma linguagem simples e próxima da nossa fala.' },
@@ -99,6 +104,7 @@ const practiceChallenges = [
         <a href="#bootcamp">Bootcamp</a>
         <a href="#livro">Livro do projeto</a>
         <a href="#laboratorio">Laboratório</a>
+        <a href="#repositorios">Biblioteca</a>
         <a href="#questionario">Questionário</a>
         <a href="#desafio">Desafio diário</a>
       </nav>
@@ -168,6 +174,13 @@ FIM</textarea></div><div class="console-wrap"><div class="console-head"><span>CO
         <p class="source-note">Temas adaptados de materiais públicos de algoritmos e Portugol, com enunciados reescritos para esta trilha. Consulte as referências no repositório.</p>
       </section>
 
+      <section class="repository-section section wrap" id="repositorios">
+        <div class="section-heading"><div><p class="eyebrow">BIBLIOTECA ABERTA</p><h2>100 lugares para<br /><em>continuar estudando.</em></h2></div><p>Uma coleção pesquisada de cursos, exercícios, algoritmos, Portugol, visualizações e materiais de ciência da computação.</p></div>
+        <div class="repository-toolbar"><div class="repository-count"><strong>{repositoryCatalog.length}</strong><span>repositórios<br />catalogados</span></div><label class="repository-search"><span>⌕</span><input id="repository-search" type="search" placeholder="Buscar por nome..." aria-label="Buscar repositórios" /></label></div>
+        <div id="repository-list" class="repository-list">{repositoryCatalog.map((repository, index) => <a class="repository-row" href={repository.url} target="_blank" rel="noreferrer" data-repository-name={repository.name.toLowerCase()}><span>{String(index + 1).padStart(3, '0')}</span><strong>{repository.name}</strong><small>GitHub ↗</small></a>)}</div>
+        <p id="repository-empty" class="repository-empty" hidden>Nenhum repositório encontrado.</p>
+      </section>
+
       <section class="section quiz-section wrap" id="questionario">
         <div class="section-heading quiz-heading"><div><p class="eyebrow">PRATIQUE AGORA</p><h2>Teste seu<br /><em>raciocínio.</em></h2></div><div class="score-badge"><strong id="question-count">01</strong><span>/ 06<br />questões</span></div></div>
         <div class="quiz-card"><div class="quiz-meta"><span id="question-topic">ALGORITMOS</span><span id="quiz-progress">1 de 6</span></div><div class="progress-track"><span id="progress-bar"></span></div><h3 id="question-title">Qual definição melhor descreve um algoritmo?</h3><div id="options" class="options"></div><p id="explanation" class="explanation"></p><div class="quiz-footer"><span id="quiz-feedback">Escolha uma alternativa para continuar.</span><button id="next-question" class="button primary" type="button" disabled>Próxima questão <span>→</span></button></div></div>
@@ -220,6 +233,7 @@ FIM</textarea></div><div class="console-wrap"><div class="console-head"><span>CO
   document.querySelectorAll('[data-chapter]').forEach((chapter) => chapter.addEventListener('click', () => renderBook(chapter.dataset.chapter)));
   renderBook(bookChapters.find((chapter) => !chapter.tasks.every((_, index) => savedTasks[`${chapter.id}-${index}`]))?.id || bookChapters[0].id);
   document.querySelectorAll('[data-filter]').forEach((filter) => filter.addEventListener('click', () => { document.querySelectorAll('[data-filter]').forEach((item) => item.classList.remove('active')); filter.classList.add('active'); document.querySelectorAll('.practice-card').forEach((card) => { card.hidden = filter.dataset.filter !== 'Todos' && card.dataset.level !== filter.dataset.filter; }); }));
+  $('#repository-search').addEventListener('input', (event) => { const query = event.target.value.toLowerCase().trim(); let visible = 0; document.querySelectorAll('[data-repository-name]').forEach((repository) => { const match = repository.dataset.repositoryName.includes(query); repository.hidden = !match; if (match) visible++; }); $('#repository-empty').hidden = visible !== 0; });
   const today = new Date();
   const dayIndex = Math.floor((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(2026, 0, 1)) / 86400000);
   const challenge = dailyChallenges[((dayIndex % dailyChallenges.length) + dailyChallenges.length) % dailyChallenges.length];
@@ -339,4 +353,6 @@ FIM</textarea></div><div class="console-wrap"><div class="console-head"><span>CO
   @media (max-width: 760px) { .book { padding-top: 70px; } .book-heading { align-items: start; display: block; } .book-progress { margin-top: 25px; } .book-layout { display: block; } .chapter-list { border-bottom: 1px solid #e3e9e1; border-right: 0; } .chapter-item { padding: 13px 17px; } .chapter-reader { padding: 30px 22px; } .chapter-reader h3 { font-size: 1.9rem; } .reader-next { align-items: start; flex-direction: column; gap: 7px; } .reader-next a { margin-left: 0; } .reader-body { grid-template-columns: 1fr; } .module-reader { padding: 22px 18px; } .reader-top h3 { font-size: 1.45rem; } }
   .practice-bank { padding-top: 80px; } .practice-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: -18px 0 24px; } .filter-button { background: transparent; border: 1px solid #dce5da; border-radius: 20px; color: #718078; cursor: pointer; font-family: inherit; font-size: .66rem; padding: 8px 13px; } .filter-button.active, .filter-button:hover { background: #e0efdc; border-color: #b5d2b0; color: #4b7d55; } .practice-grid { display: grid; gap: 13px; grid-template-columns: repeat(3, 1fr); } .practice-card { background: #fff; border: 1px solid #e6ebe4; border-radius: 9px; min-height: 275px; padding: 21px; } .practice-card[hidden] { display: none; } .practice-card-top { align-items: center; display: flex; justify-content: space-between; } .practice-card-top > span { color: #87aa87; font-family: 'DM Mono'; font-size: .63rem; } .practice-card-top small { color: #829188; font-family: 'DM Mono'; font-size: .51rem; letter-spacing: .08em; } .practice-topic { color: #71a077; font-size: .63rem; font-weight: 700; margin: 31px 0 7px; } .practice-card h3 { font-family: 'Playfair Display'; font-size: 1.35rem; font-weight: 400; margin: 0 0 10px; } .practice-prompt { color: #68786d; font-size: .74rem; line-height: 1.55; min-height: 45px; } .practice-card details { color: #57865f; font-size: .68rem; margin-top: 12px; } .practice-card details p { color: #77847b; line-height: 1.5; margin: 8px 0 0; } .source-note { color: #9aa59d; font-size: .64rem; margin: 24px 0 0; }
   @media (max-width: 760px) { .practice-grid { grid-template-columns: 1fr; } .practice-filter { margin-top: 0; } }
+  .repository-section { padding-top: 35px; } .repository-toolbar { align-items: center; display: flex; justify-content: space-between; margin: -13px 0 21px; } .repository-count { align-items: center; display: flex; gap: 10px; } .repository-count strong { color: #5d8c64; font-family: 'Playfair Display'; font-size: 2rem; font-weight: 400; } .repository-count span { color: #89958d; font-size: .64rem; line-height: 1.4; } .repository-search { align-items: center; background: #fff; border: 1px solid #dfe7dd; border-radius: 6px; display: flex; gap: 8px; padding: 10px 13px; width: 270px; } .repository-search span { color: #719677; font-size: 1.1rem; } .repository-search input { background: transparent; border: 0; color: #56665b; font-family: inherit; font-size: .7rem; outline: none; width: 100%; } .repository-list { background: #fff; border: 1px solid #e6ebe4; border-radius: 8px; overflow: hidden; } .repository-row { align-items: center; border-bottom: 1px solid #edf0eb; display: grid; gap: 15px; grid-template-columns: 45px 1fr 75px; padding: 13px 18px; transition: background .15s; } .repository-row:last-child { border-bottom: 0; } .repository-row:hover { background: #eff6ed; } .repository-row > span { color: #91aa93; font-family: 'DM Mono'; font-size: .6rem; } .repository-row strong { color: #4e6755; font-family: 'DM Mono'; font-size: .68rem; font-weight: 500; } .repository-row small { color: #87a08b; font-size: .6rem; text-align: right; } .repository-row[hidden] { display: none; } .repository-empty { color: #7a887e; font-size: .75rem; padding: 25px; text-align: center; }
+  @media (max-width: 760px) { .repository-toolbar { align-items: start; flex-direction: column; gap: 18px; } .repository-search { width: 100%; } .repository-row { gap: 9px; grid-template-columns: 33px 1fr; padding: 13px; } .repository-row small { display: none; } .repository-row strong { font-size: .62rem; overflow-wrap: anywhere; } }
 </style>
