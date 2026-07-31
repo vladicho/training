@@ -111,6 +111,7 @@ const practiceChallenges = [
         <a href="#bootcamp">Bootcamp</a>
         <a href="#livro">Livro do projeto</a>
         <a href="#laboratorio">Laboratório</a>
+        <a href="#projetos-integrados">Projetos</a>
         <a href="#repositorios">Biblioteca</a>
         <a href="#questionario">Questionário</a>
         <a href="#desafio">Desafio diário</a>
@@ -192,6 +193,45 @@ FIM</textarea></div><div class="console-wrap"><div class="console-head"><span>CO
         <div class="section-heading"><div><p class="eyebrow">PROJETOS SELECIONADOS</p><h2>Continue por<br /><em>bons caminhos.</em></h2></div><p>Os cinco recursos escolhidos foram organizados por função: laboratório, currículo, desafios, exercícios e pseudocódigo.</p></div>
         <div class="selected-project-grid">{selectedProjects.map((project) => <article class:list={['selected-project-card', `project-${project.accent}`]}><div class="selected-project-top"><span>{project.number}</span><small>{project.type}</small></div><h3>{project.title}</h3><p>{project.text}</p><a href={project.url} target="_blank" rel="noreferrer">{project.action} <span>↗</span></a></article>)}</div>
         <p class="source-note">Cada cartão abre o projeto original, com seus autores e licença. Os desafios e o laboratório do Training continuam disponíveis nesta página.</p>
+      </section>
+
+      <section class="integrated-labs section wrap" id="projetos-integrados">
+        <div class="section-heading"><div><p class="eyebrow">PROJETOS INTEGRADOS</p><h2>Aprenda com<br /><em>as mãos.</em></h2></div><p>As ideias dos cinco projetos agora viraram experiências próprias dentro do Training.</p></div>
+        <div class="integrated-grid">
+          <article class="integrated-card visualizer-card">
+            <div class="integrated-card-head"><div><span class="integrated-label">ALGORITHM VISUALIZER</span><h3>Ordenação passo a passo</h3></div><span class="integrated-number">01</span></div>
+            <p>Observe o algoritmo Bubble Sort comparando e trocando valores.</p>
+            <div id="sort-bars" class="sort-bars" aria-label="Visualização de barras"></div>
+            <div class="integrated-actions"><button id="new-sort" type="button">Novo exemplo</button><button id="start-sort" class="button primary" type="button">Executar <span>▶</span></button></div><p id="sort-status" class="integrated-feedback">Pronto para visualizar.</p>
+          </article>
+          <article class="integrated-card roadmap-card">
+            <div class="integrated-card-head"><div><span class="integrated-label">OSSU ADAPTADO</span><h3>Mapa de continuidade</h3></div><span class="integrated-number">02</span></div>
+            <p>Uma sequência para continuar estudando depois do bootcamp.</p>
+            <ol class="roadmap-list"><li class="done"><b>01</b> Lógica e algoritmos <span>✓</span></li><li><b>02</b> Estruturas de dados <span>→</span></li><li><b>03</b> Programação em Python <span>→</span></li><li><b>04</b> Projetos e sistemas <span>→</span></li></ol>
+            <a class="integrated-link" href="#bootcamp">Voltar para a trilha →</a>
+          </article>
+          <article class="integrated-card challenge-card">
+            <div class="integrated-card-head"><div><span class="integrated-label">CODING CHALLENGES</span><h3>Desafio com tentativa</h3></div><span class="integrated-number">03</span></div>
+            <p>Escolha um problema, escreva a ideia e confira os critérios de uma boa solução.</p>
+            <div class="challenge-mini"><span>DESAFIO 01</span><strong>Maior de três números</strong><small>Entrada: três números · Saída: o maior valor</small></div>
+            <a class="integrated-link" href="#pratica">Resolver no banco de problemas →</a>
+          </article>
+          <article class="integrated-card python-card">
+            <div class="integrated-card-head"><div><span class="integrated-label">PYTHON EXERCISES</span><h3>Primeiro exercício</h3></div><span class="integrated-number">04</span></div>
+            <p>Complete a lógica em Python e valide a ideia antes de executar.</p>
+            <label class="mini-editor-label" for="python-answer">Sua solução</label><textarea id="python-answer" class="mini-editor" spellcheck="false">numero = int(input())
+if numero % 2 == 0:
+    print("par")</textarea>
+            <button id="check-python" class="integrated-button" type="button">Verificar exercício</button><p id="python-feedback" class="integrated-feedback">Dica: use entrada, condição e saída.</p>
+          </article>
+          <article class="integrated-card pseudo-card">
+            <div class="integrated-card-head"><div><span class="integrated-label">PSEUDOCODE.JS</span><h3>Escreva antes do código</h3></div><span class="integrated-number">05</span></div>
+            <p>O pseudocódigo continua sendo o elo entre o problema e uma linguagem real.</p>
+            <div class="pseudo-preview"><span>INÍCIO</span><span>LEIA temperatura</span><span>SE temperatura &gt; 30</span><b>ESCREVA "dia quente"</b><span>FIM</span></div>
+            <a class="integrated-link" href="#laboratorio">Abrir laboratório →</a>
+          </article>
+        </div>
+        <p class="source-note">Implementações autorais inspiradas nos temas dos projetos selecionados. Consulte os créditos e referências no repositório.</p>
       </section>
 
       <section class="section quiz-section wrap" id="questionario">
@@ -341,6 +381,13 @@ FIM</textarea></div><div class="console-wrap"><div class="console-head"><span>CO
   $('#run-code').addEventListener('click', runProgram);
   document.querySelectorAll('.example-button').forEach((button) => button.addEventListener('click', () => { editor.value = examples[button.dataset.example]; input.value = button.dataset.example === 'soma' ? '8, 5' : '18'; state.textContent = 'pronto'; state.className = ''; }));
   editor.addEventListener('input', () => { $('#line-numbers').innerHTML = editor.value.split(/\r?\n/).map((_, index) => String(index + 1).padStart(2, '0')).join('<br />'); });
+
+  const bars = [42, 78, 31, 91, 57, 68, 24, 84]; let sorting = false;
+  const drawBars = (active = []) => { $('#sort-bars').innerHTML = bars.map((value, index) => `<span class="sort-bar ${active.includes(index) ? 'active' : ''}" style="height:${value}%" title="${value}"><i>${value}</i></span>`).join(''); };
+  drawBars();
+  $('#new-sort').addEventListener('click', () => { if (sorting) return; bars.splice(0, bars.length, ...Array.from({ length: 8 }, () => Math.floor(Math.random() * 70) + 25)); drawBars(); $('#sort-status').textContent = 'Novo conjunto pronto.'; });
+  $('#start-sort').addEventListener('click', () => { if (sorting) return; sorting = true; $('#start-sort').disabled = true; let index = 0; let swapped = true; const timer = setInterval(() => { drawBars([index, index + 1]); if (bars[index] > bars[index + 1]) { [bars[index], bars[index + 1]] = [bars[index + 1], bars[index]]; swapped = true; } index++; if (index >= bars.length - 1) { if (!swapped) { clearInterval(timer); sorting = false; $('#start-sort').disabled = false; drawBars(); $('#sort-status').textContent = 'Ordenado! O maior valor chegou ao fim.'; index = 0; return; } index = 0; swapped = false; } $('#sort-status').textContent = `Comparando posições ${index + 1} e ${index + 2}...`; }, 420); });
+  $('#check-python').addEventListener('click', () => { const answer = $('#python-answer').value; const feedback = $('#python-feedback'); const valid = /input\s*\(/.test(answer) && /%\s*2/.test(answer) && /if\s+/.test(answer) && /print\s*\(/.test(answer); feedback.textContent = valid ? 'Boa! Sua solução tem entrada, decisão e saída.' : 'Ainda falta uma parte: use input(), uma condição com % 2 e print().'; feedback.className = `integrated-feedback ${valid ? 'is-correct' : 'is-hint'}`; });
   renderQuestion();
 </script>
 
@@ -371,4 +418,7 @@ FIM</textarea></div><div class="console-wrap"><div class="console-head"><span>CO
   .selected-projects { padding-top: 80px; } .selected-project-grid { display: grid; gap: 14px; grid-template-columns: repeat(5, 1fr); } .selected-project-card { background: #fff; border: 1px solid #e4e9e2; border-top: 3px solid #9bcf9d; border-radius: 9px; min-height: 260px; padding: 21px; transition: box-shadow .2s, transform .2s; } .selected-project-card:hover { box-shadow: 0 15px 30px #52675512; transform: translateY(-4px); } .project-yellow { border-top-color: #dfc98e; } .project-blue { border-top-color: #a5c7d1; } .project-peach { border-top-color: #dfaa93; } .project-dark { border-top-color: #7da980; } .selected-project-top { align-items: center; display: flex; justify-content: space-between; } .selected-project-top span { color: #76a27b; font-family: 'DM Mono'; font-size: .65rem; } .selected-project-top small { color: #8a978e; font-family: 'DM Mono'; font-size: .49rem; letter-spacing: .06em; text-align: right; } .selected-project-card h3 { font-family: 'Playfair Display'; font-size: 1.45rem; font-weight: 400; line-height: 1.05; margin: 43px 0 13px; } .selected-project-card p { color: #77847b; font-size: .72rem; line-height: 1.55; min-height: 73px; } .selected-project-card a { color: #4c8056; font-size: .68rem; font-weight: 700; } .selected-project-card a span { margin-left: 7px; } .selected-projects .source-note { margin-top: 22px; }
   @media (max-width: 980px) { .selected-project-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 760px) { .selected-project-grid { grid-template-columns: 1fr; } .selected-project-card { min-height: 0; } }
+  .integrated-labs { padding-top: 55px; } .integrated-grid { display: grid; gap: 14px; grid-template-columns: repeat(6, 1fr); } .integrated-card { background: #fff; border: 1px solid #e4e9e2; border-radius: 10px; padding: 24px; } .integrated-card:nth-child(1), .integrated-card:nth-child(2) { grid-column: span 3; } .integrated-card:nth-child(n+3) { grid-column: span 2; } .integrated-card-head { align-items: start; display: flex; justify-content: space-between; } .integrated-label { color: #709a74; font-family: 'DM Mono'; font-size: .53rem; letter-spacing: .08em; } .integrated-card h3 { font-family: 'Playfair Display'; font-size: 1.55rem; font-weight: 400; margin: 10px 0 9px; } .integrated-card > p { color: #738077; font-size: .75rem; line-height: 1.55; margin: 0 0 18px; } .integrated-number { color: #9bb59b; font-family: 'DM Mono'; font-size: .65rem; } .sort-bars { align-items: end; background: #f1f6ef; border-radius: 6px; display: flex; gap: 8px; height: 145px; justify-content: center; padding: 15px 14px 12px; } .sort-bar { background: #78aa7c; border-radius: 3px 3px 0 0; display: block; flex: 1; max-width: 38px; min-height: 20px; position: relative; transition: height .28s, background .2s; } .sort-bar.active { background: #d1a45e; } .sort-bar i { bottom: -18px; color: #8a978e; font: normal .48rem 'DM Mono'; left: 50%; position: absolute; transform: translateX(-50%); } .integrated-actions { display: flex; gap: 8px; margin-top: 23px; } .integrated-actions button:not(.button) { background: #f0f5ee; border: 1px solid #dce8da; border-radius: 5px; color: #5d8062; cursor: pointer; font: .64rem 'DM Sans'; padding: 10px 12px; } .integrated-actions button:disabled { cursor: wait; opacity: .6; } .integrated-actions .button { font-size: .65rem; padding: 10px 13px; } .integrated-actions .button span { margin-left: 5px; } .integrated-feedback { color: #77917b !important; font: .63rem 'DM Mono' !important; margin: 14px 0 0 !important; } .integrated-feedback.is-correct { color: #4d8b59 !important; } .integrated-feedback.is-hint { color: #a37a54 !important; } .roadmap-list { list-style: none; margin: 21px 0 17px; padding: 0; } .roadmap-list li { align-items: center; border-bottom: 1px solid #edf1eb; color: #65736a; display: flex; font-size: .73rem; gap: 10px; padding: 10px 0; } .roadmap-list b { color: #83a487; font: .57rem 'DM Mono'; } .roadmap-list span { color: #8db18d; margin-left: auto; } .roadmap-list .done { color: #3e7148; } .integrated-link { color: #4d8057; font-size: .67rem; font-weight: 700; } .challenge-mini { background: #f0f5ee; border-left: 3px solid #a5c7d1; border-radius: 5px; display: flex; flex-direction: column; gap: 7px; margin: 20px 0 19px; padding: 14px; } .challenge-mini span { color: #78a17b; font: .52rem 'DM Mono'; } .challenge-mini strong { color: #4f6656; font: 1.05rem 'Playfair Display'; } .challenge-mini small { color: #7c897f; font-size: .63rem; } .mini-editor-label { color: #79a17c; display: block; font: .55rem 'DM Mono'; margin: 18px 0 8px; } .mini-editor { background: #203a29; border: 0; border-radius: 5px; color: #dcebd8; display: block; font: .65rem/1.6 'DM Mono'; height: 103px; padding: 13px; resize: vertical; width: 100%; } .integrated-button { background: #23432d; border: 0; border-radius: 5px; color: #fff; cursor: pointer; font: 700 .65rem 'DM Sans'; margin-top: 12px; padding: 10px 12px; } .pseudo-preview { background: #203a29; border-radius: 6px; color: #c7ddc2; display: flex; flex-direction: column; font: .62rem/1.8 'DM Mono'; margin: 21px 0 19px; padding: 14px; } .pseudo-preview b { color: #e6cb8c; font-weight: 400; padding-left: 13px; }
+  @media (max-width: 980px) { .integrated-card:nth-child(1), .integrated-card:nth-child(2), .integrated-card:nth-child(n+3) { grid-column: span 3; } }
+  @media (max-width: 760px) { .integrated-card:nth-child(1), .integrated-card:nth-child(2), .integrated-card:nth-child(n+3) { grid-column: span 6; } }
 </style>
