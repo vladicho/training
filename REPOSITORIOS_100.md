@@ -4,7 +4,7 @@ Este é um catálogo bruto de repositórios encontrados na pesquisa pública do 
 
 O catálogo não significa que todos os repositórios podem ser copiados ou incorporados. Antes de usar qualquer conteúdo, é necessário verificar a licença, os autores e o escopo do material. Repositórios sem licença explícita serão tratados apenas como referência.
 
-+1. [TheAlgorithms/Python](https://github.com/TheAlgorithms/Python)
+1. [TheAlgorithms/Python](https://github.com/TheAlgorithms/Python)
 2. [ossu/computer-science](https://github.com/ossu/computer-science)
 3. [trekhleb/javascript-algorithms](https://github.com/trekhleb/javascript-algorithms)
 4. [azl397985856/leetcode](https://github.com/azl397985856/leetcode)
