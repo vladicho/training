@@ -1,0 +1,23 @@
+[
+  {
+    "name": "ethz-asl/ai_for_robotics",
+    "url": "https://github.com/ethz-asl/ai_for_robotics",
+    "language": "Python",
+    "summary": "Programming Exercises Accompanying the Lecture \"Artificial Intelligence for Robotics\"",
+    "readme": "Artificial Intelligence for Robotics A python cheat sheet containing the basics needed for this course can be found here: https://perso.limsi.fr/pointal/media/python:cours:mementopython3-english.pdf The documentation of SciPy can be found here: http://scipy-cookbook.readthedocs.io/index.html Exercise overview 0\\1\\python\\introduction\\exercise: basic python examples 0\\2\\python\\intro\\applications: python applications (l"
+  },
+  {
+    "name": "calthoff/self_taught",
+    "url": "https://github.com/calthoff/self_taught",
+    "language": "Python",
+    "summary": "This repository contains the exercises for \"The Self-Taught Programmer: The Definitive Guide to Programming Professionally.\"",
+    "readme": "Consulte o README original para entender a proposta, a instalação e os exemplos do projeto."
+  },
+  {
+    "name": "KasperskyLab/hrtng",
+    "url": "https://github.com/KasperskyLab/hrtng",
+    "language": "C++",
+    "summary": "IDA Pro plugin with a rich set of features: decryption, deobfuscation, patching, lib code recognition and various pseudocode transformations",
+    "readme": "hrtng IDA plugin hrtng IDA plugin is a collection of tools, ideas and experiments I've found interesting and useful in my reversing work. Special thanks to following peoples for their great plugins were used as base for my work: Hex-Rays SA ida-sdk examples Milan Bohacek, hexraystools and hexrayshlight J.C. Roberts and Alexander Pick: IDB2PAT HexRaysDeob by Rolf Rolles and Takahiro Haruyama Karthik Selvaraj Krypton p"
+  }
+]
