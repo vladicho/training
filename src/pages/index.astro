@@ -199,7 +199,7 @@ FIM</textarea></div><div class="console-wrap"><div class="console-head"><span>CO
 
       <section class="daily-repos section wrap" id="destaques">
         <div class="section-heading"><div><p class="eyebrow">DESCOBERTAS DO DIA</p><h2>Três repositórios<br /><em>para explorar.</em></h2></div><p>Uma seleção aleatória da biblioteca do Training, com linguagem, resumo e uma amostra do README para você decidir por onde começar.</p></div>
-        <div class="daily-repo-grid">{dailyRepos.map((repository, index) => <article class="daily-repo-card"><div class="daily-repo-top"><span>{String(index + 1).padStart(2, '0')}</span><small>{repository.language}</small></div><h3>{repository.name}</h3><p>{repository.summary}</p><blockquote>{repository.readme}</blockquote><a href={repository.url} target="_blank" rel="noreferrer">Ler no GitHub <span>↗</span></a></article>)}</div>
+        <div class="daily-repo-grid">{dailyRepos.map((repository, index) => <article class="daily-repo-card"><div class="daily-repo-top"><span>{String(index + 1).padStart(2, '0')}</span><small>{repository.date || 'Hoje'} · {repository.language}</small></div><h3>{repository.name}</h3><p>{repository.summary}</p><blockquote>{repository.readme}</blockquote><a href={repository.url} target="_blank" rel="noreferrer">Ler no GitHub <span>↗</span></a></article>)}</div>
       </section>
 
       <section class="integrated-labs section wrap" id="projetos-integrados">

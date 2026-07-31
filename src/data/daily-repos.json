@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-07-31",
+    "name": "DearVa/ida_copilot",
+    "url": "https://github.com/DearVa/ida_copilot",
+    "language": "Python",
+    "summary": "ChatGPT Agent analyses your IDA pseudocode",
+    "readme": "Consulte o README original para entender a proposta, a instalação e os exemplos do projeto."
+  },
+  {
+    "date": "2026-07-31",
+    "name": "martin-pabst/Online-IDE",
+    "url": "https://github.com/martin-pabst/Online-IDE",
+    "language": "JavaScript",
+    "summary": "Online-IDE is a java-like programming language with IDE for computer-science-education that runs inside any browser",
+    "readme": "Online-IDE - Alte Version (bis Januar 2025) Die neue, deutlich verbesserte Version finden Sie im Repository \"Online-IDE-new-compiler. Online-IDE - Old Version (till january 2025) New version, far better version available in repository \"Online-IDE-new-compiler."
+  },
+  {
+    "date": "2026-07-31",
+    "name": "ytliu74/obsidian-pseudocode",
+    "url": "https://github.com/ytliu74/obsidian-pseudocode",
+    "language": "TypeScript",
+    "summary": "An obsidian plugin that helps to render a LaTeX-style pseudocode inside a code block.",
+    "readme": "Obsidian-Pseudocode - Obsidian-Pseudocode - Features - Future Features - Usage - Basic - Preamble style customization - Use a .sty file - Use in-block preamble - Supported macros - Export to a compilable LaTeX file - Installation - Credits This is a plugin for Obsidian that allows you to render LaTeX-style pseudocode inside a code block. The plugin is based on pseudocode.js, a JavaScript library that typesets pseudoc"
+  },
+  {
     "name": "ethz-asl/ai_for_robotics",
     "url": "https://github.com/ethz-asl/ai_for_robotics",
     "language": "Python",

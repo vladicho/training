@@ -34,6 +34,7 @@ const daily = await Promise.all(selected.map(async (repository) => {
       if (readmeResponse.ok) readme = cleanReadme(await readmeResponse.text());
     } catch {}
     return {
+      date: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date()),
       name: api.full_name,
       url: api.html_url,
       language: api.language || 'Diversas',
@@ -42,6 +43,7 @@ const daily = await Promise.all(selected.map(async (repository) => {
     };
   } catch {
     return {
+      date: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date()),
       ...repository,
       language: 'Não informado',
       summary: 'Veja o repositório original para conhecer sua proposta.',
@@ -50,5 +52,10 @@ const daily = await Promise.all(selected.map(async (repository) => {
   }
 }));
 
-await writeFile(new URL('../src/data/daily-repos.json', import.meta.url), `${JSON.stringify(daily, null, 2)}\n`);
-console.log(`Atualizados ${daily.length} repositórios do dia.`);
+const dataUrl = new URL('../src/data/daily-repos.json', import.meta.url);
+let history = [];
+try { history = JSON.parse(await readFile(dataUrl, 'utf8')); } catch {}
+const today = daily[0]?.date;
+const accumulated = [...daily, ...history.filter((item) => item.date !== today)];
+await writeFile(dataUrl, `${JSON.stringify(accumulated, null, 2)}\n`);
+console.log(`Adicionados ${daily.length} repositórios; histórico total: ${accumulated.length}.`);
