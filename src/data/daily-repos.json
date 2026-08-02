@@ -1,0 +1,71 @@
+[
+  {
+    "date": "2026-08-02",
+    "name": "azl397985856/leetcode",
+    "url": "https://github.com/azl397985856/leetcode",
+    "language": "JavaScript",
+    "summary": "LeetCode Solutions: A Record of My Problem Solving Journey.( leetcode题解，记录自己的leetcode解题之路。)",
+    "readme": "LeetCode []() []() []() []() []() []() [](哪里能找到我) [](哪里能找到我) [](https://p.ipic.vip/pj4t8y.jpg) [](https://p.ipic.vip/n9co7k.jpg) [](https://p.ipic.vip/m7g3to.jpg) 简体中文 | English --- 我们的 slogan 是： 只有熟练掌握基础的数据结构与算法，才能对复杂问题迎刃有余。 [](https://star-history.com/azl397985856/leetcode&Date) 🔥🔥🔥 我的《算法通关之路》出版了 🔥🔥🔥 我的新书《算法通关之路》出版了。 <img src=\"https://p.ipic.vip/zo8cz5.jpg\" height=\"300\" - 实体版购书链接 1 - 实体版购书链接 2 - 电子版购书链接 图片加载不"
+  },
+  {
+    "date": "2026-08-02",
+    "name": "x35f/alpha2",
+    "url": "https://github.com/x35f/alpha2",
+    "language": "Python",
+    "summary": "pseudocode and algorithms for the paper \"Alpha$^2$: Discovering Logical Formulaic Alphas using Deep Reinforcement Learning\"",
+    "readme": "$\\text{Alpha}^2$: Discovering Logical Formulaic Alphas using Deep Reinforcement Learning Link to paper This repository contains pseudocode and algorithms for the paper \"$\\text{Alpha}^2$: Discovering Logical Formulaic Alphas using Deep Reinforcement Learning\". It does not contain a runnnable version of $\\text{Alpha}^2$, but provides the design principals and code structures. Code Structure - utils: utility functions f"
+  },
+  {
+    "date": "2026-08-02",
+    "name": "shanesatterfield/hacker-rank",
+    "url": "https://github.com/shanesatterfield/hacker-rank",
+    "language": "Python",
+    "summary": "This is a repository of my solutions to hacker rank problems.",
+    "readme": "hacker-rank =========== This is a repository of my solutions to Hacker Rank problems. Language specific solutions This repository contains solutions in various different languages. Each directory contains only solutions for that language. Running the solutions Each subdirectory contains instructions on how to run the code for that language."
+  },
+  {
+    "date": "2026-07-31",
+    "name": "DearVa/ida_copilot",
+    "url": "https://github.com/DearVa/ida_copilot",
+    "language": "Python",
+    "summary": "ChatGPT Agent analyses your IDA pseudocode",
+    "readme": "Consulte o README original para entender a proposta, a instalação e os exemplos do projeto."
+  },
+  {
+    "date": "2026-07-31",
+    "name": "martin-pabst/Online-IDE",
+    "url": "https://github.com/martin-pabst/Online-IDE",
+    "language": "JavaScript",
+    "summary": "Online-IDE is a java-like programming language with IDE for computer-science-education that runs inside any browser",
+    "readme": "Online-IDE - Alte Version (bis Januar 2025) Die neue, deutlich verbesserte Version finden Sie im Repository \"Online-IDE-new-compiler. Online-IDE - Old Version (till january 2025) New version, far better version available in repository \"Online-IDE-new-compiler."
+  },
+  {
+    "date": "2026-07-31",
+    "name": "ytliu74/obsidian-pseudocode",
+    "url": "https://github.com/ytliu74/obsidian-pseudocode",
+    "language": "TypeScript",
+    "summary": "An obsidian plugin that helps to render a LaTeX-style pseudocode inside a code block.",
+    "readme": "Obsidian-Pseudocode - Obsidian-Pseudocode - Features - Future Features - Usage - Basic - Preamble style customization - Use a .sty file - Use in-block preamble - Supported macros - Export to a compilable LaTeX file - Installation - Credits This is a plugin for Obsidian that allows you to render LaTeX-style pseudocode inside a code block. The plugin is based on pseudocode.js, a JavaScript library that typesets pseudoc"
+  },
+  {
+    "name": "ethz-asl/ai_for_robotics",
+    "url": "https://github.com/ethz-asl/ai_for_robotics",
+    "language": "Python",
+    "summary": "Programming Exercises Accompanying the Lecture \"Artificial Intelligence for Robotics\"",
+    "readme": "Artificial Intelligence for Robotics A python cheat sheet containing the basics needed for this course can be found here: https://perso.limsi.fr/pointal/media/python:cours:mementopython3-english.pdf The documentation of SciPy can be found here: http://scipy-cookbook.readthedocs.io/index.html Exercise overview 0\\1\\python\\introduction\\exercise: basic python examples 0\\2\\python\\intro\\applications: python applications (l"
+  },
+  {
+    "name": "calthoff/self_taught",
+    "url": "https://github.com/calthoff/self_taught",
+    "language": "Python",
+    "summary": "This repository contains the exercises for \"The Self-Taught Programmer: The Definitive Guide to Programming Professionally.\"",
+    "readme": "Consulte o README original para entender a proposta, a instalação e os exemplos do projeto."
+  },
+  {
+    "name": "KasperskyLab/hrtng",
+    "url": "https://github.com/KasperskyLab/hrtng",
+    "language": "C++",
+    "summary": "IDA Pro plugin with a rich set of features: decryption, deobfuscation, patching, lib code recognition and various pseudocode transformations",
+    "readme": "hrtng IDA plugin hrtng IDA plugin is a collection of tools, ideas and experiments I've found interesting and useful in my reversing work. Special thanks to following peoples for their great plugins were used as base for my work: Hex-Rays SA ida-sdk examples Milan Bohacek, hexraystools and hexrayshlight J.C. Roberts and Alexander Pick: IDB2PAT HexRaysDeob by Rolf Rolles and Takahiro Haruyama Karthik Selvaraj Krypton p"
+  }
+]
