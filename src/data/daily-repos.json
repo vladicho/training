@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-08-02",
+    "name": "azl397985856/leetcode",
+    "url": "https://github.com/azl397985856/leetcode",
+    "language": "JavaScript",
+    "summary": "LeetCode Solutions: A Record of My Problem Solving Journey.( leetcode题解，记录自己的leetcode解题之路。)",
+    "readme": "LeetCode []() []() []() []() []() []() [](哪里能找到我) [](哪里能找到我) [](https://p.ipic.vip/pj4t8y.jpg) [](https://p.ipic.vip/n9co7k.jpg) [](https://p.ipic.vip/m7g3to.jpg) 简体中文 | English --- 我们的 slogan 是： 只有熟练掌握基础的数据结构与算法，才能对复杂问题迎刃有余。 [](https://star-history.com/azl397985856/leetcode&Date) 🔥🔥🔥 我的《算法通关之路》出版了 🔥🔥🔥 我的新书《算法通关之路》出版了。 <img src=\"https://p.ipic.vip/zo8cz5.jpg\" height=\"300\" - 实体版购书链接 1 - 实体版购书链接 2 - 电子版购书链接 图片加载不"
+  },
+  {
+    "date": "2026-08-02",
+    "name": "x35f/alpha2",
+    "url": "https://github.com/x35f/alpha2",
+    "language": "Python",
+    "summary": "pseudocode and algorithms for the paper \"Alpha$^2$: Discovering Logical Formulaic Alphas using Deep Reinforcement Learning\"",
+    "readme": "$\\text{Alpha}^2$: Discovering Logical Formulaic Alphas using Deep Reinforcement Learning Link to paper This repository contains pseudocode and algorithms for the paper \"$\\text{Alpha}^2$: Discovering Logical Formulaic Alphas using Deep Reinforcement Learning\". It does not contain a runnnable version of $\\text{Alpha}^2$, but provides the design principals and code structures. Code Structure - utils: utility functions f"
+  },
+  {
+    "date": "2026-08-02",
+    "name": "shanesatterfield/hacker-rank",
+    "url": "https://github.com/shanesatterfield/hacker-rank",
+    "language": "Python",
+    "summary": "This is a repository of my solutions to hacker rank problems.",
+    "readme": "hacker-rank =========== This is a repository of my solutions to Hacker Rank problems. Language specific solutions This repository contains solutions in various different languages. Each directory contains only solutions for that language. Running the solutions Each subdirectory contains instructions on how to run the code for that language."
+  },
+  {
     "date": "2026-07-31",
     "name": "DearVa/ida_copilot",
     "url": "https://github.com/DearVa/ida_copilot",
